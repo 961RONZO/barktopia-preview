@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Barktopia — Your Dog Deserves Better</title>
   <meta name="description" content="Interactive enrichment toys and supplements that keep your dog mentally stimulated and happy.">
+  <!-- Dark teal to match the hero, so the status bar reads as part of the page -->
+  <meta name="theme-color" content="#1B4965">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +35,29 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { font-family: 'Nunito', sans-serif; background: #FFF8F0; color: #1A1A2E; }
     html.lenis, html.lenis body { height: auto; }
+
+    /* ===== iPhone notch / Dynamic Island safe areas =====
+       The page runs edge-to-edge (viewport-fit=cover), so anything pinned to an
+       edge has to be pushed clear of the island, the rounded corners and the
+       home indicator by hand. Backgrounds still bleed to the physical edge —
+       only the content inside them is inset. */
+    :root {
+      --sa-top: env(safe-area-inset-top, 0px);
+      --sa-right: env(safe-area-inset-right, 0px);
+      --sa-bottom: env(safe-area-inset-bottom, 0px);
+      --sa-left: env(safe-area-inset-left, 0px);
+    }
+    /* Nav bar sits below the island */
+    #nav { padding-top: var(--sa-top); padding-left: var(--sa-left); padding-right: var(--sa-right); }
+    /* Hero is vertically centred — offset by the island so it stays optically centred */
+    #hero { padding-top: var(--sa-top); }
+    /* Landscape: the island eats one side — inset content, keep section colour full-bleed */
+    body > section, body > footer { padding-left: var(--sa-left); padding-right: var(--sa-right); }
+    /* Home-indicator clearance under the footer (py-20 / md:py-28) */
+    body > footer[class] { padding-bottom: calc(5rem + var(--sa-bottom)); }
+    @media (min-width: 768px) {
+      body > footer[class] { padding-bottom: calc(7rem + var(--sa-bottom)); }
+    }
 
     .float-slow { animation: floatSlow 4s ease-in-out infinite; }
     @keyframes floatSlow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
@@ -89,7 +114,7 @@
 <body class="bg-cream overflow-x-hidden">
 
   <!-- NAV -->
-  <nav class="fixed top-0 left-0 w-full z-50 mix-blend-difference">
+  <nav class="fixed top-0 left-0 w-full z-50 mix-blend-difference" id="nav">
     <div class="max-w-7xl mx-auto px-6 md:px-12 py-5 flex items-center justify-between">
       <a href="#" class="font-display text-xl font-700 text-white">🐾 Barktopia</a>
       <a href="https://barktopia.pet" target="_blank" class="hidden md:inline-flex text-white/70 hover:text-white font-body text-sm font-600 transition-colors">Shop</a>

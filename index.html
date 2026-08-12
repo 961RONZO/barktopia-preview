@@ -2,12 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Barktopia — Design Directions Preview</title>
+  <meta name="theme-color" content="#FFF8F0">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Nunito', sans-serif; background: #FFF8F0; color: #1A1A2E; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; }
+    /* iPhone notch / Dynamic Island: page runs edge-to-edge, so pad the content
+       in from the island, the rounded corners and the home indicator. */
+    :root {
+      --sa-top: env(safe-area-inset-top, 0px);
+      --sa-right: env(safe-area-inset-right, 0px);
+      --sa-bottom: env(safe-area-inset-bottom, 0px);
+      --sa-left: env(safe-area-inset-left, 0px);
+    }
+    body {
+      font-family: 'Nunito', sans-serif; background: #FFF8F0; color: #1A1A2E;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: calc(40px + var(--sa-top)) calc(20px + var(--sa-right)) calc(40px + var(--sa-bottom)) calc(20px + var(--sa-left));
+    }
     h1 { font-family: 'Fredoka', sans-serif; font-size: 36px; font-weight: 700; margin-bottom: 8px; text-align: center; }
     .subtitle { color: #5C5C7A; font-size: 16px; margin-bottom: 40px; text-align: center; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; width: 100%; }

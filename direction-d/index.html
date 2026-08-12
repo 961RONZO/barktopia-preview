@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Barktopia — Enrichment Toys for Happy Dogs</title>
   <meta name="description" content="Interactive enrichment toys and supplements that keep your dog mentally stimulated and happy. 50% off flash sale.">
+  <meta name="theme-color" content="#FFF8F0">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,11 +88,31 @@
 
     /* Scroll progress */
     .scroll-progress {
-      position: fixed; top: 0; left: 0; height: 3px;
+      position: fixed; top: var(--sa-top); left: 0; right: 0; height: 3px;
       background: linear-gradient(90deg, #FF6B35, #FFD166);
       z-index: 100; transform-origin: left; transform: scaleX(0);
       border-radius: 0 2px 2px 0;
     }
+
+    /* ===== iPhone notch / Dynamic Island safe areas =====
+       The page runs edge-to-edge (viewport-fit=cover), so anything pinned to an
+       edge has to be pushed clear of the island, the rounded corners and the
+       home indicator by hand. Backgrounds still bleed to the physical edge —
+       only the content inside them is inset. */
+    :root {
+      --sa-top: env(safe-area-inset-top, 0px);
+      --sa-right: env(safe-area-inset-right, 0px);
+      --sa-bottom: env(safe-area-inset-bottom, 0px);
+      --sa-left: env(safe-area-inset-left, 0px);
+    }
+    /* Nav bar sits below the island; its blurred backdrop still fills behind it */
+    #nav { padding-top: var(--sa-top); padding-left: var(--sa-left); padding-right: var(--sa-right); }
+    /* Hero copy clears the now-taller nav (pt-20 = 5rem) */
+    #hero { padding-top: calc(5rem + var(--sa-top)); }
+    /* Landscape: the island eats one side — inset content, keep section colour full-bleed */
+    body > section, body > footer { padding-left: var(--sa-left); padding-right: var(--sa-right); }
+    /* Home-indicator clearance under the footer (py-10) */
+    body > footer[class] { padding-bottom: calc(2.5rem + var(--sa-bottom)); }
   </style>
 </head>
 <body class="bg-cream overflow-x-hidden">
